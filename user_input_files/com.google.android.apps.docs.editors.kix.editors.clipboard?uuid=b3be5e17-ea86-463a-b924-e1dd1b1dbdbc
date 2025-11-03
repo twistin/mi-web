@@ -1,0 +1,94 @@
+Plantilla estandarizada: Investigación y creación de sitio web profesional
+Objetivo
+Investigar a fondo toda la información disponible en la web sobre silvino diaz carreras, músico, compositor, docente . A partir de esa investigación, crear una página web profesional y moderna que refleje su actividad, trayectoria y oferta de servicios.
+
+📋 Instrucciones detalladas
+1. Investigación previa
+Busca información actualizada sobre [NOMBRE]: biografía, formación, trayectoria profesional, presencia online, proyectos, entrevistas, publicaciones, etc.
+Identifica su tono de comunicación, público objetivo y el tipo de contenido que comparte (educativo, divulgativo, técnico, comercial, etc.).
+Recoge datos verificables sobre sus canales digitales: [YouTube/podcast/blog], redes sociales, proyectos destacados y colaboraciones.
+Investiga sus áreas de especialización y los servicios que ofrece o podría ofrecer.
+
+2. Estructura del sitio web
+La web deberá tener un diseño moderno, minimalista y visualmente atractivo, con una navegación clara. Las secciones principales deben ser:
+Inicio / Home
+Presentación breve de [NOMBRE]
+Foto o ilustración destacada
+Lema o frase de impacto relacionada con su especialización
+Llamadas a la acción (CTA) hacia los servicios principales
+Sobre mí / Acerca de
+Biografía detallada
+Trayectoria profesional y formación académica
+Logros y reconocimientos
+Énfasis en su papel como [rol principal: divulgador/consultor/experto/creador de contenido] en [área de especialización]
+Presencia en plataformas digitales
+Servicios
+Dividir en [2-4 subapartados] según los servicios identificados en la investigación. Ejemplos genéricos:
+Servicio 1: [Ej. Patrocinios/Colaboraciones en contenido digital]
+Descripción de la audiencia, alcance y estadísticas de la plataforma
+Ejemplos de colaboraciones pasadas (si existen)
+Formulario de contacto para propuestas
+Servicio 2: [Ej. Formación/Talleres/Charlas]
+Tipos de programas que ofrece
+Modalidad (online/presencial), niveles y destinatarios
+Formulario de solicitud de información o inscripción
+Servicio 3: [Ej. Consultoría/Asesoría]
+Descripción de servicios de asesoría o estrategia en su área
+Casos de éxito o ejemplos de proyectos (si están disponibles)
+Formulario específico con campos relevantes (nombre de empresa, sector, necesidades, etc.)
+Servicio 4 (opcional): [Ej. Otro servicio identificado]
+Ajustar según hallazgos de la investigación
+Blog o Recursos (opcional)
+Espacio para artículos, videos, recursos descargables o reflexiones sobre su área de expertise
+Contacto
+Formulario general de contacto
+Correo profesional
+Enlaces a redes sociales y plataformas relevantes (LinkedIn, YouTube, Twitter/X, Instagram, etc.)
+
+3. 🎨 Diseño y estilo
+Estilo: Moderno, profesional y alineado con la industria de [NOMBRE]
+Paleta de colores: Neutros con acentos que reflejen su marca personal (investigar colores asociados a su branding actual, si existe)
+Tipografía: Limpia y legible (ejemplos: Inter, Poppins, Roboto, Montserrat)
+Elementos visuales: Animaciones suaves, microinteracciones, imágenes y gráficos relacionados con [temática: IA, tecnología, diseño, negocios, etc.]
+Responsive design: Completamente adaptado a dispositivos móviles y tablets
+Accesibilidad: Contraste adecuado, navegación clara, textos alternativos en imágenes
+
+4. 🧩 Aspectos técnicos
+Tecnologías: HTML5, CSS3, JavaScript (opcionalmente React, Next.js u otro framework moderno)
+Formularios: Funcionales con validación básica (simular envío si no hay backend)
+SEO básico:
+Metaetiquetas apropiadas
+Títulos descriptivos por página
+Meta descriptions optimizadas
+Estructura semántica HTML
+Integración: Iconos de redes sociales con enlaces directos a perfiles verificados
+Rendimiento: Optimización de imágenes, carga rápida
+
+5. 💬 Tono y comunicación
+Estilo: Profesional, cercano y [ajustar según persona: divulgativo/técnico/inspirador/comercial]
+Lenguaje: Claro y accesible, enfocado en el valor que [NOMBRE] aporta como [experto/profesional] en [área]
+Énfasis: Credibilidad, experiencia y capacidad de [colaboración/transformación/educación/innovación]
+Adaptar el tono según los hallazgos de la investigación sobre su comunicación habitual
+
+6. ✅ Entrega esperada
+Sitio web completo (HTML/CSS/JS o framework moderno)
+Contenido textual redactado basado en la información investigada
+Formularios funcionales adaptados a cada servicio
+Diseño coherente y atractivo, alineado con la marca personal de [NOMBRE]
+Documentación básica (opcional): instrucciones de uso o personalización
+
+📝 Instrucciones de uso de esta plantilla
+Para utilizar esta plantilla:
+Reemplaza todos los campos entre [corchetes] con la información específica de la persona
+Ajusta el número y tipo de servicios según lo que descubras en la investigación
+Adapta el tono y estilo según la personalidad y marca de la persona investigada
+Elimina secciones opcionales si no son relevantes
+Añade secciones adicionales si la investigación revela otros aspectos importantes (premios, prensa, portfolio, etc.)
+Campos clave a personalizar:
+[NOMBRE DE LA PERSONA]
+[profesión/especialización]
+[área de especialización]
+[rol principal]
+[temática]
+[Servicio 1, 2, 3, 4...]
+

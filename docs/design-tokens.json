@@ -1,0 +1,156 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "name": "Silvino Díaz Carreras - Luxury & Sophisticated Design Tokens",
+  "version": "1.0.0",
+  "date": "2025-11-03",
+  "color": {
+    "primary": {
+      "50": { "value": "#FDF8E8", "type": "color", "description": "Champagne tint - fondos destacados" },
+      "500": { "value": "#B8860B", "type": "color", "description": "Dark goldenrod - acento principal" },
+      "600": { "value": "#9A7209", "type": "color", "description": "Gold hover state" },
+      "900": { "value": "#6B5006", "type": "color", "description": "Gold profundo - acento oscuro" }
+    },
+    "neutral": {
+      "50": { "value": "#FAFAF8", "type": "color", "description": "Warm white - fondo principal" },
+      "100": { "value": "#F5F4F0", "type": "color", "description": "Cream surface - cards elevados" },
+      "200": { "value": "#E8E6E0", "type": "color", "description": "Warm border - bordes sutiles" },
+      "500": { "value": "#9B9A94", "type": "color", "description": "Muted text - texto secundario" },
+      "700": { "value": "#4A4A45", "type": "color", "description": "Secondary text - cuerpo principal" },
+      "900": { "value": "#1C1C19", "type": "color", "description": "Charcoal - títulos y texto negro" }
+    },
+    "background": {
+      "default": { "value": "#FAFAF8", "type": "color", "description": "Página base" },
+      "surface": { "value": "#F5F4F0", "type": "color", "description": "Cards y secciones elevadas" }
+    },
+    "semantic": {
+      "success": { "value": "#2E7D32", "type": "color", "description": "Éxito - desaturado" },
+      "error": { "value": "#C62828", "type": "color", "description": "Error - desaturado" },
+      "warning": { "value": "#F57C00", "type": "color", "description": "Advertencia - desaturado" },
+      "info": { "value": "#1565C0", "type": "color", "description": "Información - desaturado" }
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "display": { "value": "'Playfair Display', Georgia, serif", "type": "fontFamily" },
+      "body": { "value": "'Lato', -apple-system, BlinkMacSystemFont, sans-serif", "type": "fontFamily" }
+    },
+    "fontSize": {
+      "display": { "value": "72px", "type": "dimension", "description": "Hero títulos - desktop" },
+      "displayMobile": { "value": "48px", "type": "dimension" },
+      "headline": { "value": "56px", "type": "dimension", "description": "Títulos sección" },
+      "headlineMobile": { "value": "36px", "type": "dimension" },
+      "subhead": { "value": "36px", "type": "dimension", "description": "Subtítulos" },
+      "subheadMobile": { "value": "24px", "type": "dimension" },
+      "bodyLarge": { "value": "22px", "type": "dimension", "description": "Introducción, leads" },
+      "body": { "value": "18px", "type": "dimension", "description": "Párrafos principales" },
+      "bodyMobile": { "value": "18px", "type": "dimension", "description": "Mobile premium readability" },
+      "small": { "value": "14px", "type": "dimension", "description": "Metadata, labels" },
+      "caption": { "value": "12px", "type": "dimension", "description": "Captions uppercase" }
+    },
+    "fontWeight": {
+      "light": { "value": 300, "type": "number" },
+      "regular": { "value": 400, "type": "number" },
+      "medium": { "value": 500, "type": "number" },
+      "semibold": { "value": 600, "type": "number" },
+      "bold": { "value": 700, "type": "number" }
+    },
+    "lineHeight": {
+      "tight": { "value": 1.1, "type": "number", "description": "Display headings" },
+      "heading": { "value": 1.2, "type": "number", "description": "Headlines" },
+      "subhead": { "value": 1.3, "type": "number" },
+      "body": { "value": 1.6, "type": "number", "description": "Párrafos legibilidad" },
+      "bodyLarge": { "value": 1.7, "type": "number", "description": "Leads generosos" },
+      "small": { "value": 1.5, "type": "number" }
+    },
+    "letterSpacing": {
+      "tight": { "value": "-0.01em", "type": "dimension", "description": "Display sizes" },
+      "normal": { "value": "0", "type": "dimension" },
+      "wide": { "value": "0.02em", "type": "dimension" },
+      "extraWide": { "value": "0.05em", "type": "dimension", "description": "Captions uppercase" },
+      "superWide": { "value": "0.1em", "type": "dimension", "description": "Navigation links" }
+    }
+  },
+  "spacing": {
+    "2": { "value": "8px", "type": "dimension", "description": "Micro-ajustes" },
+    "4": { "value": "16px", "type": "dimension", "description": "Elementos inline" },
+    "6": { "value": "24px", "type": "dimension", "description": "Gaps estándar" },
+    "8": { "value": "32px", "type": "dimension", "description": "Grupos relacionados" },
+    "12": { "value": "48px", "type": "dimension", "description": "Card padding mínimo" },
+    "16": { "value": "64px", "type": "dimension", "description": "Card padding generoso" },
+    "24": { "value": "96px", "type": "dimension", "description": "Secciones estándar" },
+    "32": { "value": "128px", "type": "dimension", "description": "Separación luxury dramática" },
+    "40": { "value": "160px", "type": "dimension", "description": "Hero padding vertical" }
+  },
+  "borderRadius": {
+    "sm": { "value": "8px", "type": "dimension", "description": "Botones, inputs" },
+    "md": { "value": "12px", "type": "dimension", "description": "Cards" },
+    "lg": { "value": "16px", "type": "dimension", "description": "Modales" },
+    "full": { "value": "9999px", "type": "dimension", "description": "Círculos perfectos" }
+  },
+  "boxShadow": {
+    "card": { 
+      "value": "0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04)", 
+      "type": "shadow",
+      "description": "Cards default state - soft layered"
+    },
+    "cardHover": { 
+      "value": "0 12px 24px rgba(0, 0, 0, 0.12), 0 6px 12px rgba(0, 0, 0, 0.06)", 
+      "type": "shadow",
+      "description": "Cards hover/focus - gentle elevation"
+    },
+    "modal": { 
+      "value": "0 24px 48px rgba(0, 0, 0, 0.15), 0 12px 24px rgba(0, 0, 0, 0.08)", 
+      "type": "shadow",
+      "description": "Modales, overlays - prominent"
+    },
+    "navigation": {
+      "value": "0 2px 8px rgba(0, 0, 0, 0.06)",
+      "type": "shadow",
+      "description": "Navigation bar on scroll"
+    }
+  },
+  "animation": {
+    "duration": {
+      "fast": { "value": "300ms", "type": "duration", "description": "Hover, focus interactions" },
+      "standard": { "value": "400ms", "type": "duration", "description": "Mayoría transiciones" },
+      "luxury": { "value": "500ms", "type": "duration", "description": "Page transitions, modals" },
+      "luxuryExtended": { "value": "600ms", "type": "duration", "description": "Hero reveals" }
+    },
+    "easing": {
+      "default": { "value": "cubic-bezier(0.4, 0.0, 0.2, 1)", "type": "cubicBezier", "description": "Material Design standard" },
+      "elegant": { "value": "cubic-bezier(0.25, 0.46, 0.45, 0.94)", "type": "cubicBezier", "description": "Ease-out-quad refined" }
+    }
+  },
+  "size": {
+    "button": {
+      "height": { "value": "64px", "type": "dimension", "description": "Primary button desktop" },
+      "heightMobile": { "value": "56px", "type": "dimension" },
+      "paddingX": { "value": "32px", "type": "dimension" }
+    },
+    "input": {
+      "height": { "value": "64px", "type": "dimension", "description": "Input field desktop" },
+      "heightMobile": { "value": "56px", "type": "dimension" },
+      "paddingX": { "value": "20px", "type": "dimension" }
+    },
+    "navigation": {
+      "height": { "value": "96px", "type": "dimension", "description": "Nav bar height" },
+      "logoHeight": { "value": "48px", "type": "dimension" }
+    },
+    "hero": {
+      "minHeight": { "value": "600px", "type": "dimension", "description": "Desktop minimum" },
+      "maxHeight": { "value": "800px", "type": "dimension" },
+      "minHeightMobile": { "value": "500px", "type": "dimension" }
+    },
+    "container": {
+      "maxWidth": { "value": "1400px", "type": "dimension", "description": "Desktop xl" },
+      "maxWidthLuxury": { "value": "1600px", "type": "dimension", "description": "Desktop 2xl" }
+    }
+  },
+  "breakpoint": {
+    "sm": { "value": "640px", "type": "dimension", "description": "Mobile landscape" },
+    "md": { "value": "768px", "type": "dimension", "description": "Tablet portrait" },
+    "lg": { "value": "1024px", "type": "dimension", "description": "Tablet landscape" },
+    "xl": { "value": "1280px", "type": "dimension", "description": "Desktop standard" },
+    "2xl": { "value": "1536px", "type": "dimension", "description": "Large desktop luxury" }
+  }
+}

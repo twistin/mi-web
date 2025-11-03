@@ -1,0 +1,27 @@
+{
+  "todos": {
+    "Coordinator": {
+      "1": {
+        "id": "1",
+        "content": "Investigación profunda sobre Silvino Díaz Carreras",
+        "details": "Buscar toda la información disponible: biografía, trayectoria profesional, formación académica, proyectos musicales, presencia online (redes sociales, YouTube, plataformas musicales), colaboraciones, entrevistas, publicaciones, servicios que ofrece, estilo de comunicación, público objetivo. Recopilar imágenes y materiales visuales relevantes.",
+        "status": "completed",
+        "priority": "high"
+      },
+      "2": {
+        "id": "2",
+        "content": "Diseño web profesional y moderno",
+        "details": "Crear especificaciones de diseño basadas en la información recopilada: estructura de contenido, sistema visual (colores, tipografía, elementos visuales), layout responsive, estilo acorde a un músico/compositor/docente profesional.",
+        "status": "completed",
+        "priority": "high"
+      },
+      "3": {
+        "id": "3",
+        "content": "Desarrollo del sitio web completo",
+        "details": "Construir el sitio web con todas las secciones: Inicio, Sobre mí, Servicios (adaptados según investigación), Blog/Recursos (si aplica), Contacto. Incluir formularios funcionales, diseño responsive, SEO básico, integración con redes sociales.",
+        "status": "completed",
+        "priority": "high"
+      }
+    }
+  }
+}
