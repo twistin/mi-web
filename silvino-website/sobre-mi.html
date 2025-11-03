@@ -8,6 +8,9 @@
   
   <title>Sobre Mí - Silvino Díaz Carreras</title>
   
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -18,19 +21,22 @@
   <nav class="navbar">
     <div class="navbar-container">
       <a href="index.html" class="navbar-logo">Silvino Díaz Carreras</a>
-      
-      <ul class="navbar-menu">
-        <li><a href="index.html" class="navbar-link">Inicio</a></li>
-        <li><a href="sobre-mi.html" class="navbar-link">Sobre Mí</a></li>
-        <li><a href="servicios.html" class="navbar-link">Servicios</a></li>
-        <li><a href="contacto.html" class="navbar-link">Contacto</a></li>
-      </ul>
-      
-      <button class="navbar-toggle" aria-label="Menú de navegación">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <div class="navbar-right">
+        <ul id="primary-navigation" class="navbar-menu" aria-hidden="true">
+          <li><a href="index.html" class="navbar-link">Inicio</a></li>
+          <li><a href="sobre-mi.html" class="navbar-link">Sobre Mí</a></li>
+          <li><a href="servicios.html" class="navbar-link">Docencia</a></li>
+          <li><a href="contacto.html" class="navbar-link">Contacto</a></li>
+        </ul>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Cambiar a tema oscuro" aria-pressed="false">
+          <span class="theme-toggle-text">Tema oscuro</span>
+        </button>
+        <button class="navbar-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="primary-navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
   </nav>
   
@@ -58,6 +64,9 @@
             </p>
             <p style="font-size: 18px; line-height: 1.7; margin-bottom: 1.5rem;">
               Esta combinación única me permite ofrecer servicios musicales con profundidad teórica, contextualización cultural y experiencia práctica demostrada en diversos ámbitos. Desde mi participación como miembro fundador de Aerolíneas Federales en los años 80 —una de las bandas más relevantes de la escena musical gallega, incluyendo colaboraciones con sellos como Elefant Records donde publicamos el doble álbum "Hasta el Final..y más allá"— hasta mi actual investigación doctoral en la UNED en el Programa de Doctorado en Sociología: Cambio Social en Sociedades Contemporáneas y mi trabajo con música algorítmica y live coding, he mantenido un compromiso constante con la innovación musical y la comprensión profunda del fenómeno musical como práctica social, artística y tecnológica.
+            </p>
+            <p style="font-size: 18px; line-height: 1.7; margin-bottom: 1.5rem;">
+              En 2022 colaboré con el capítulo <em>A escena musical da Galicia Posmoderna</em> dentro del libro <em>40 anos da MODA en Galicia</em>, publicado por Guiverny, donde analizo las transformaciones culturales de Vigo y sus escenas musicales. Actualmente desarrollo el libro <em>La Ciudad Eléctrica</em>, un proyecto que cartografía los espacios, memorias y tensiones de la música urbana gallega a través de quince capítulos que recorren desde la sinergia comunitaria hasta el silencio de lo que la historia oficial ha olvidado.
             </p>
           </div>
           
@@ -213,7 +222,7 @@
               controls
               muted
               preload="metadata"
-              poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23f5f5f5'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial, sans-serif' font-size='16' fill='%23666'%3E▶️ Video de Clase de Guitarra%3C/text%3E%3C/svg%3E">
+              poster="images/teaching/audicion1.jpg">
               <p>Tu navegador no soporta la reproducción de video. El video muestra a Silvino Díaz impartiendo una clase de guitarra clásica a un estudiante.</p>
             </video>
           </div>
@@ -224,7 +233,7 @@
               Como Profesor Superior en guitarra clásica, he desarrollado una extensa labor docente en diversas instituciones educativas musicales. Durante años he ejercido como profesor en el <strong>Conservatorio de Música Reveriano Soutullo</strong>, institución gallega de referencia en la formación musical reglada.
             </p>
             <p class="mb-6" style="font-size: 18px; line-height: 1.7;">
-              Más recientemente, impartí talleres de guitarra clásica en el <strong>Liceo Marítimo de Bouzas</strong>, donde desarrollé programas pedagógicos estructurados con objetivos claros y metodología adaptada a diferentes perfiles de alumnado.
+              Más recientemente, impartí talleres de guitarra clásica adaptados a diferentes perfiles de alumnado.
             </p>
             
             <h4 class="mb-3" style="font-size: 24px;">Metodología Pedagógica</h4>
@@ -242,6 +251,9 @@
                 <strong>Conexión práctica-teoría:</strong> Los estudiantes comprenden no solo cómo tocar obras, sino su estructura armónica, contexto histórico y significado cultural.
               </li>
             </ul>
+            <div class="image-wrapper mt-6" style="border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg);">
+              <img src="images/teaching/soundscape_recording.jpg" alt="Silvino Díaz grabando paisajes sonoros con equipamiento portátil" loading="lazy">
+            </div>
           </div>
         </div>
       </div>
@@ -283,37 +295,75 @@
         
         <div class="fade-in-up mb-12">
           <p class="body-large text-center" style="max-width: 800px; margin: 0 auto;">
-            Como investigador en la Universidad Nacional de Educación a Distancia (UNED), he desarrollado una línea de trabajo centrada en el estudio de las escenas musicales locales desde una perspectiva sociológica y cultural.
+            Como investigador en la Universidad Nacional de Educación a Distancia (UNED), mi trabajo actual se centra en la relación entre música, identidad y migración. Tras el DEA dedicado a las escenas musicales, me enfoco ahora en las voces de los colectivos migrantes que llegan a Galicia y en sus experiencias transnacionales.
           </p>
         </div>
         
         <div class="card-grid">
           <div class="card fade-in-up">
-            <h3 class="card-title" style="font-size: 24px;">Escenas Musicales</h3>
+            <h3 class="card-title" style="font-size: 24px;">Música, identidad y migración</h3>
             <p class="card-description">
-              Investigación sobre la evolución del concepto de "escena musical" y su aplicabilidad como herramienta de análisis, considerando las dimensiones local, translocal y virtual del fenómeno musical contemporáneo.
+              Analizo cómo las prácticas musicales articulan pertenencias, memorias y redes comunitarias en contextos migratorios, integrando trabajo de campo, archivo sonoro y análisis documental.
             </p>
           </div>
           
           <div class="card fade-in-up">
-            <h3 class="card-title" style="font-size: 24px;">Música Popular Urbana</h3>
+            <h3 class="card-title" style="font-size: 24px;">Cantando en tierra ajena</h3>
             <p class="card-description">
-              Análisis de procesos sociales y culturales que rodean la práctica musical desde la perspectiva de los actores implicados en la actividad musical, integrando experiencia personal con análisis académico riguroso.
+              Proyecto de tesis doctoral que reconstruye itinerarios musicales de la diáspora gallega, explorando repertorios, relatos biográficos y usos de la voz para negociar identidad en contextos de movilidad.
             </p>
           </div>
           
           <div class="card fade-in-up">
-            <h3 class="card-title" style="font-size: 24px;">Escena Musical Gallega</h3>
+            <h3 class="card-title" style="font-size: 24px;">Memorias sonoras diaspóricas</h3>
             <p class="card-description">
-              Libro "A escena musical da Galiza posmoderna. 40 anos da MODA en Galicia" (2022), examinando la escena musical gallega posmoderna y contrastando el fenómeno de "La Movida" con las realidades socioeconómicas de los años ochenta en Vigo.
+              Archivo vivo de testimonios, paisajes sonoros y documentación comunitaria que conecta las migraciones gallegas con prácticas musicales actuales y pasadas.
             </p>
           </div>
         </div>
         
+        <div class="fade-in-up mt-8">
+          <h3 class="text-center mb-4" style="font-size: 26px;">Objetivos de la investigación</h3>
+          <ul class="feature-list" style="max-width: 900px; margin: 0 auto;">
+            <li>Analizar cómo los migrantes en Galicia construyen y negocian identidades mediante relatos musicales en contextos de diáspora contemporánea.</li>
+            <li>Identificar repertorios significativos y su rol en la preservación de la memoria cultural y la transmisión intergeneracional.</li>
+            <li>Examinar narrativas sobre experiencias de escucha, origen y performance para comprender procesos de pertenencia.</li>
+            <li>Investigar espacios de interacción entre músicas migrantes y locales, observando dinámicas de hibridación, negociación o tensión.</li>
+            <li>Explorar el papel de plataformas digitales y redes en la creación de comunidades transnacionales y la circulación de relatos musicales.</li>
+            <li>Comparar colectivos migrantes (latinoamericanos, magrebíes, subsaharianos, entre otros) y evaluar su impacto en la esfera pública gallega.</li>
+          </ul>
+        </div>
+        
         <div class="text-center mt-12">
           <p style="font-size: 18px; line-height: 1.7; max-width: 700px; margin: 0 auto;">
-            Mis áreas de interés investigador incluyen la literatura posmoderna, los estudios culturales, la música de los años ochenta y el trabajo del musicólogo británico Simon Frith, teórico fundamental en el estudio de la música popular.
+            Mis áreas de interés incluyen los estudios culturales, la memoria sonora, la etnografía musical y las metodologías participativas con comunidades migrantes.
           </p>
+        </div>
+        
+        <div class="split-section mt-12">
+          <div class="fade-in-up">
+            <div class="image-wrapper" style="border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-card);">
+              <img src="images/profile/libro.jpg" alt="Portada del libro 40 anos da MODA en Vigo" loading="lazy">
+            </div>
+            <p class="book-caption">Participación en el capítulo <em>A escena musical da Galicia Posmoderna</em> del libro <em>40 anos da MODA en Vigo</em> (Guiverny, 2022).</p>
+          </div>
+          <div class="fade-in-up">
+            <h3 class="mb-4" style="font-size: 28px;">La Ciudad Eléctrica · Obra en desarrollo</h3>
+            <p class="body-large mb-6">
+              Mi próximo libro explora el pulso sonoro de Vigo a través de quince capítulos temáticos: desde la metáfora eléctrica que alimenta escenas subterráneas, hasta la memoria marginal, la formación de redes y la necesidad de documentar un archivo vivo. Incluye relatos, personajes y análisis sobre lugares como el Charango, La Fuente o el Satchmo, y reflexiona sobre cómo los espacios generan comunidad, conflicto y pertenencia.
+            </p>
+            <div class="card" style="background: var(--color-neutral-50);">
+              <h4 class="mb-3" style="font-size: 20px;">Capítulos destacados</h4>
+              <ul class="feature-list">
+                <li><strong>La ciudad eléctrica:</strong> energía subterránea, culturas juveniles y contagio creativo.</li>
+                <li><strong>Lugar:</strong> bares, sótanos y plazas como nodos de articulación cultural.</li>
+                <li><strong>Memoria marginal / Sinergia:</strong> voces no hegemónicas y el paso de individuos a comunidad.</li>
+                <li><strong>Crisis / Ecléctico / Vigilancia:</strong> precariedad productiva, hibridez estilística y tensiones con la norma.</li>
+                <li><strong>Centro / margen / Redes:</strong> luchas por visibilidad y circulación con otras ciudades.</li>
+                <li><strong>Resistencia / Archivo vivo / Fricción / Cuerpo / Silencio:</strong> estrategias locales, documentación interna, conflictos generacionales y ausencias.</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -327,44 +377,34 @@
           <div class="fade-in-up">
             <h3 class="mb-4">Preferencias que Reflejan Versatilidad</h3>
             <p class="mb-6" style="font-size: 18px; line-height: 1.7;">
-              Mis preferencias musicales revelan una apreciación que abarca desde la simplicidad del punk hasta la sofisticación del pop experimental.
+              Mis preferencias musicales se mueven entre las músicas populares urbanas contemporáneas y la experimentación sonora. Disfruto de escenas que combinan energía punk, sensibilidad pop y exploraciones de la música electrónica, tanto en formatos de club como en propuestas híbridas para espacios culturales.
             </p>
             
-            <div class="mb-6">
-              <h4 style="font-size: 20px; margin-bottom: 1rem;">Canción Favorita</h4>
-              <p style="font-size: 18px; line-height: 1.7;">
-                "Blitzkrieg bop" de <strong>The Ramones</strong> (1975) - Himno fundacional del punk rock que sintetiza los valores de inmediatez, energía y simplicidad que impulsaron a Aerolíneas Federales.
-              </p>
-            </div>
-            
-            <div class="mb-6">
-              <h4 style="font-size: 20px; margin-bottom: 1rem;">Álbum Favorito</h4>
-              <p style="font-size: 18px; line-height: 1.7;">
-                "Pet Sounds" (1966) de <strong>The Beach Boys</strong> - Una de las obras más innovadoras de la historia del pop, producida por Brian Wilson, mi artista favorito. Representa la ambición artística dentro del formato de la canción pop.
-              </p>
-            </div>
+            <p class="mb-6" style="font-size: 18px; line-height: 1.7;">
+              También me inspiran las tradiciones de la vanguardia europea y americana, con especial interés por los compositores que han expandido el lenguaje tímbrico y la relación entre tecnología y creación musical. Ese equilibrio entre accesibilidad y riesgo creativo define mi manera de escuchar, componer y enseñar.
+            </p>
           </div>
           
           <div class="image-wrapper fade-in-up" style="margin-top: var(--spacing-6); border-radius: var(--border-radius-lg); overflow: hidden; box-shadow: var(--shadow-lg);">
-            <img src="images/teaching/soundscape_recording.jpg" alt="Silvino Díaz dando clase de guitarra clásica a estudiante en aula">
+            <img src="images/teaching/guitar_preferencias.jpeg" alt="Guitarra eléctrica iluminada en un entorno de ensayo" loading="lazy">
           </div>
           
           <div class="fade-in-up">
             <div class="card" style="background: var(--color-primary-50);">
-              <h4 style="font-size: 20px; margin-bottom: 1rem;">Artistas Contemporáneos</h4>
+              <h4 style="font-size: 20px; margin-bottom: 1rem;">Referencias que me inspiran</h4>
               <p class="mb-4" style="font-size: 16px; line-height: 1.7;">
-                <strong>Música Española:</strong><br>
-                Los Punsetes · La Casa Azul · Love of Lesbian · Hidrogenesse · Klaus & Kinsky · La Bien Querida · Papa Topo
+                <strong>Músicas populares urbanas:</strong><br>
+                Escenas independientes que mezclan guitarras, sintetizadores y narrativas urbanas, con atención especial a propuestas gallegas y del ámbito iberoamericano.
               </p>
               
               <p class="mb-4" style="font-size: 16px; line-height: 1.7;">
-                <strong>Música Gallega:</strong><br>
-                Novedades Carmiña · TAB · Linda Guilala · Milknaut · When Nalda Became Punk · Colectivo Oruga · Sés
+                <strong>Música electrónica:</strong><br>
+                Desde el ambient y la experimentación electroacústica hasta los lenguajes del techno y el house, explorando el potencial performativo del live coding y la improvisación algorítmica.
               </p>
               
               <p style="font-size: 16px; line-height: 1.7;">
-                <strong>Referencias Internacionales:</strong><br>
-                Devin · Arctic Monkeys · The Drums · Belle & Sebastian · She & Him
+                <strong>Vanguardias europea y americana:</strong><br>
+                Compositores que integran minimalismo, serialismo, música espectral y paisajes sonoros, ampliando la escucha hacia nuevas texturas y dispositivos tecnológicos.
               </p>
             </div>
           </div>
@@ -375,12 +415,12 @@
     <!-- CTA Final -->
     <section class="section">
       <div class="container text-center">
-        <h2 class="mb-6">¿Interesado en Trabajar Conmigo?</h2>
+        <h2 class="mb-6">¿Buscas formación especializada?</h2>
         <p class="body-large mb-12" style="max-width: 600px; margin-left: auto; margin-right: auto;">
-          Ya sea para clases de guitarra, proyectos de composición o consultoría académica, estoy disponible para colaborar en tu proyecto musical.
+          Ofrezco clases, tutorías y acompañamiento profesional en todas las áreas vinculadas a mi trayectoria: guitarra clásica, bajo eléctrico, teoría musical, investigación académica, tecnología aplicada al sonido y performances de live coding con SuperCollider y OpenFrameworks para eventos culturales o educativos.
         </p>
         <div style="display: flex; gap: var(--spacing-4); justify-content: center; flex-wrap: wrap;">
-          <a href="servicios.html" class="btn btn-primary btn-large">Ver Servicios</a>
+          <a href="servicios.html" class="btn btn-primary btn-large">Explorar programas</a>
           <a href="contacto.html" class="btn btn-secondary btn-large">Contactar</a>
         </div>
       </div>
@@ -404,7 +444,7 @@
           <ul class="footer-links">
             <li><a href="index.html" class="footer-link">Inicio</a></li>
             <li><a href="sobre-mi.html" class="footer-link">Sobre Mí</a></li>
-            <li><a href="servicios.html" class="footer-link">Servicios</a></li>
+            <li><a href="servicios.html" class="footer-link">Docencia</a></li>
             <li><a href="contacto.html" class="footer-link">Contacto</a></li>
           </ul>
         </div>

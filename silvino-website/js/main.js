@@ -26,28 +26,73 @@ document.addEventListener('DOMContentLoaded', function() {
   
   // Mobile menu toggle
   if (navbarToggle && navbarMenu) {
+    const menuLinks = navbarMenu.querySelectorAll('.navbar-link');
+
+    const isToggleVisible = () => window.getComputedStyle(navbarToggle).display !== 'none';
+
+    const updateAriaHidden = () => {
+      if (!isToggleVisible()) {
+        navbarMenu.removeAttribute('aria-hidden');
+        return;
+      }
+      const isOpen = navbarMenu.classList.contains('active');
+      navbarMenu.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+    };
+
+    const setMenuState = (isOpen) => {
+      navbarToggle.classList.toggle('active', isOpen);
+      navbarMenu.classList.toggle('active', isOpen);
+      navbarToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      navbarToggle.setAttribute('aria-label', isOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+      updateAriaHidden();
+    };
+
+    const openMenu = () => {
+      setMenuState(true);
+      if (isToggleVisible() && menuLinks.length > 0) {
+        menuLinks[0].focus();
+      }
+    };
+
+    const closeMenu = (returnFocus = false) => {
+      if (!navbarMenu.classList.contains('active')) {
+        return;
+      }
+      setMenuState(false);
+      if (returnFocus && isToggleVisible()) {
+        navbarToggle.focus();
+      }
+    };
+
     navbarToggle.addEventListener('click', function() {
-      navbarToggle.classList.toggle('active');
-      navbarMenu.classList.toggle('active');
-    });
-    
-    // Close menu when clicking outside
-    document.addEventListener('click', function(event) {
-      const isClickInsideNav = navbar.contains(event.target);
-      if (!isClickInsideNav && navbarMenu.classList.contains('active')) {
-        navbarToggle.classList.remove('active');
-        navbarMenu.classList.remove('active');
+      const isOpen = navbarMenu.classList.contains('active');
+      if (isOpen) {
+        closeMenu(true);
+      } else {
+        openMenu();
       }
     });
-    
-    // Close menu when clicking a link
-    const navLinks = navbarMenu.querySelectorAll('.navbar-link');
-    navLinks.forEach(link => {
+
+    document.addEventListener('click', function(event) {
+      if (navbar && !navbar.contains(event.target)) {
+        closeMenu();
+      }
+    });
+
+    menuLinks.forEach(link => {
       link.addEventListener('click', function() {
-        navbarToggle.classList.remove('active');
-        navbarMenu.classList.remove('active');
+        closeMenu();
       });
     });
+
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        closeMenu(true);
+      }
+    });
+
+    window.addEventListener('resize', updateAriaHidden);
+    setMenuState(navbarMenu.classList.contains('active'));
   }
   
   // Set active link based on current page
@@ -62,6 +107,75 @@ document.addEventListener('DOMContentLoaded', function() {
       link.classList.add('active');
     }
   });
+
+  // ==========================================
+  // THEME TOGGLE
+  // ==========================================
+
+  const themeToggle = document.getElementById('theme-toggle');
+  const themeToggleText = themeToggle ? themeToggle.querySelector('.theme-toggle-text') : null;
+  const bodyElement = document.body;
+  const themeStorageKey = 'silvino-theme-preference';
+  const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+
+  const getStoredTheme = () => {
+    try {
+      return localStorage.getItem(themeStorageKey);
+    } catch (error) {
+      return null;
+    }
+  };
+
+  const setStoredTheme = (theme) => {
+    try {
+      localStorage.setItem(themeStorageKey, theme);
+    } catch (error) {
+      // Ignorar si el almacenamiento no está disponible
+    }
+  };
+
+  const updateToggleLabel = (isDark) => {
+    if (!themeToggle) {
+      return;
+    }
+    const ariaLabel = isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro';
+    themeToggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    themeToggle.setAttribute('aria-label', ariaLabel);
+    if (themeToggleText) {
+      themeToggleText.textContent = isDark ? 'Tema claro' : 'Tema oscuro';
+    }
+  };
+
+  const applyTheme = (theme) => {
+    const isDark = theme === 'dark';
+    bodyElement.classList.toggle('theme-dark', isDark);
+    updateToggleLabel(isDark);
+  };
+
+  const storedTheme = getStoredTheme();
+  const initialTheme = storedTheme || (prefersDarkScheme.matches ? 'dark' : 'light');
+  applyTheme(initialTheme);
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = bodyElement.classList.contains('theme-dark') ? 'light' : 'dark';
+      applyTheme(nextTheme);
+      setStoredTheme(nextTheme);
+    });
+  }
+
+  const handleSystemThemeChange = (event) => {
+    if (getStoredTheme()) {
+      return;
+    }
+    applyTheme(event.matches ? 'dark' : 'light');
+  };
+
+  if (typeof prefersDarkScheme.addEventListener === 'function') {
+    prefersDarkScheme.addEventListener('change', handleSystemThemeChange);
+  } else if (typeof prefersDarkScheme.addListener === 'function') {
+    prefersDarkScheme.addListener(handleSystemThemeChange);
+  }
   
   // ==========================================
   // 2. SCROLL ANIMATIONS
@@ -330,31 +444,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 // ==========================================
-// 11. UTILITY FUNCTIONS
-// ==========================================
-
-// Check if element is in viewport
-function isInViewport(element) {
-  const rect = element.getBoundingClientRect();
-  return (
-    rect.top >= 0 &&
-    rect.left >= 0 &&
-    rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
-    rect.right <= (window.innerWidth || document.documentElement.clientWidth)
-  );
-}
-
-// Generate mailto link with form data
-function createMailtoLink(data) {
-  const subject = encodeURIComponent(data.asunto);
-  const body = encodeURIComponent(
-    `Nombre: ${data.nombre}\nEmail: ${data.email}\n\nMensaje:\n${data.mensaje}`
-  );
-  return `mailto:sarerac@gmail.com?subject=${subject}&body=${body}`;
-}
-
-// ==========================================
-// 12. CONSOLE MESSAGE
+// 11. CONSOLE MESSAGE
 // ==========================================
 
 console.log('%cSilvino Díaz Carreras', 'font-size: 24px; font-weight: bold; color: #B8860B;');

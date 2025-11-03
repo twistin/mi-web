@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Contacta con Silvino Díaz Carreras para clases de guitarra, proyectos de composición o consultoría académica. Email: sarerac@gmail.com">
   <title>Contacto - Silvino Díaz Carreras</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -13,15 +16,20 @@
   <nav class="navbar">
     <div class="navbar-container">
       <a href="index.html" class="navbar-logo">Silvino Díaz Carreras</a>
-      <ul class="navbar-menu">
-        <li><a href="index.html" class="navbar-link">Inicio</a></li>
-        <li><a href="sobre-mi.html" class="navbar-link">Sobre Mí</a></li>
-        <li><a href="servicios.html" class="navbar-link">Servicios</a></li>
-        <li><a href="contacto.html" class="navbar-link">Contacto</a></li>
-      </ul>
-      <button class="navbar-toggle" aria-label="Menú de navegación">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="navbar-right">
+        <ul id="primary-navigation" class="navbar-menu" aria-hidden="true">
+          <li><a href="index.html" class="navbar-link">Inicio</a></li>
+          <li><a href="sobre-mi.html" class="navbar-link">Sobre Mí</a></li>
+          <li><a href="servicios.html" class="navbar-link">Docencia</a></li>
+          <li><a href="contacto.html" class="navbar-link">Contacto</a></li>
+        </ul>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Cambiar a tema oscuro" aria-pressed="false">
+          <span class="theme-toggle-text">Tema oscuro</span>
+        </button>
+        <button class="navbar-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="primary-navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </nav>
   
@@ -80,15 +88,10 @@
             <h2 class="mb-6">Información de Contacto</h2>
             
             <!-- Imagen personal con filtro -->
-            <div class="image-wrapper" style="margin-bottom: var(--spacing-6); position: relative; border-radius: var(--border-radius-lg); overflow: hidden; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), inset 0 1px 0 0 rgba(255, 255, 255, 0.1); transition: all 0.3s ease;">
-              <img src="images/profile/silvino_contact.jpg" alt="Silvino Díaz Carreras - Retrato personal" 
-                   style="width: 100%; height: 300px; object-fit: cover; filter: sepia(20%) saturate(1.2) brightness(0.95); transition: all 0.3s ease;"
-                   onmouseover="this.style.filter='sepia(10%) saturate(1.1) brightness(1)'" 
-                   onmouseout="this.style.filter='sepia(20%) saturate(1.2) brightness(0.95)'"
-                   onmouseover="this.parentElement.style.background='rgba(255, 255, 255, 0.15)'; this.style.filter='sepia(15%) saturate(1.15) brightness(1)'" 
-                   onmouseout="this.parentElement.style.background='rgba(255, 255, 255, 0.1)'; this.style.filter='sepia(20%) saturate(1.2) brightness(0.95)'">
-              <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0, 0, 0, 0.4)); backdrop-filter: blur(10px); color: white; padding: var(--spacing-6); text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.1);">
-                <p style="font-size: 16px; margin: 0; font-style: italic; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">"La música es la fuente de sabiduría del cosmos del que se alimenta el demiurgo"</p>
+            <div class="image-wrapper contact-portrait-card">
+              <img class="contact-portrait" src="images/profile/silvino_contact.jpg" alt="Silvino Díaz Carreras - Retrato personal">
+              <div class="contact-portrait-caption">
+                <p>"La música es la fuente de sabiduría del cosmos del que se alimenta el demiurgo"</p>
               </div>
             </div>
             
@@ -200,7 +203,7 @@
           <ul class="footer-links">
             <li><a href="index.html" class="footer-link">Inicio</a></li>
             <li><a href="sobre-mi.html" class="footer-link">Sobre Mí</a></li>
-            <li><a href="servicios.html" class="footer-link">Servicios</a></li>
+            <li><a href="servicios.html" class="footer-link">Docencia</a></li>
             <li><a href="contacto.html" class="footer-link">Contacto</a></li>
           </ul>
         </div>

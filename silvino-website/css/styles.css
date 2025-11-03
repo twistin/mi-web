@@ -22,8 +22,8 @@ body {
   font-family: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
   font-weight: 400;
   line-height: 1.6;
-  color: #4A4A45;
-  background-color: #FAFAF8;
+  color: var(--color-body);
+  background-color: var(--color-background);
   overflow-x: hidden;
 }
 
@@ -50,12 +50,12 @@ button {
    2. TIPOGRAFÍA
    ========================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;500&display=swap');
+
 
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Playfair Display', Georgia, serif;
   font-feature-settings: "liga" 1;
-  color: #1C1C19;
+  color: var(--color-heading);
   margin-bottom: 0.5em;
 }
 
@@ -120,6 +120,8 @@ h3 {
   --color-neutral-500: #9B9A94;
   --color-neutral-700: #4A4A45;
   --color-neutral-900: #1C1C19;
+  --color-body: #4A4A45;
+  --color-heading: #1C1C19;
   
   /* Semantic Colors */
   --color-background: #FAFAF8;
@@ -161,6 +163,39 @@ h3 {
   /* Container */
   --container-max-width: 1400px;
   --container-max-width-luxury: 1600px;
+}
+
+body.theme-dark {
+  --color-primary-50: #332609;
+  --color-primary-500: #D4AF37;
+  --color-primary-600: #E3C45B;
+  --color-primary-900: #F1D98C;
+  --color-neutral-50: #181815;
+  --color-neutral-100: #21201C;
+  --color-neutral-200: #C7C4B6;
+  --color-neutral-500: #A19F93;
+  --color-neutral-700: #E6E3D8;
+  --color-neutral-900: #050504;
+  --color-background: #11110F;
+  --color-surface: #1B1B18;
+  --color-body: #E4E2D7;
+  --color-heading: #F8F6ED;
+  --shadow-card: 0 20px 40px rgba(0, 0, 0, 0.35), 0 10px 20px rgba(0, 0, 0, 0.25);
+  --shadow-card-hover: 0 26px 48px rgba(0, 0, 0, 0.45), 0 14px 28px rgba(0, 0, 0, 0.32);
+  --shadow-navigation: 0 2px 16px rgba(0, 0, 0, 0.5);
+  --shadow-modal: 0 24px 48px rgba(0, 0, 0, 0.55), 0 12px 24px rgba(0, 0, 0, 0.35);
+}
+
+body.theme-dark .theme-toggle {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: var(--color-body);
+}
+
+body.theme-dark .theme-toggle:hover,
+body.theme-dark .theme-toggle:focus-visible {
+  color: var(--color-primary-500);
+  border-color: var(--color-primary-500);
 }
 
 /* ==========================================
@@ -221,7 +256,7 @@ h3 {
   font-family: 'Playfair Display', Georgia, serif;
   font-size: 24px;
   font-weight: 600;
-  color: var(--color-neutral-900);
+  color: var(--color-heading);
   letter-spacing: 0.02em;
 }
 
@@ -229,6 +264,39 @@ h3 {
   display: flex;
   gap: var(--spacing-8);
   list-style: none;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-neutral-200);
+  background: var(--color-neutral-50);
+  color: var(--color-neutral-700);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: all var(--duration-fast) var(--easing-default);
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  border-color: var(--color-primary-500);
+  color: var(--color-primary-600);
+  outline: none;
+}
+
+.theme-toggle:focus-visible {
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.25);
 }
 
 .navbar-link {
@@ -259,7 +327,7 @@ h3 {
 .navbar-toggle span {
   width: 28px;
   height: 2px;
-  background-color: var(--color-neutral-900);
+  background-color: var(--color-heading);
   transition: all var(--duration-fast) var(--easing-default);
 }
 
@@ -272,6 +340,7 @@ h3 {
   min-height: 600px;
   display: flex;
   align-items: center;
+  justify-content: flex-start;
   padding: var(--spacing-40) 0;
   overflow: hidden;
 }
@@ -298,15 +367,38 @@ h3 {
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(135deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.7) 100%);
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.35) 25%, rgba(0, 0, 0, 0.2) 55%, rgba(0, 0, 0, 0.05) 100%);
   z-index: 1;
 }
 
 .hero-content {
   position: relative;
   z-index: 2;
-  max-width: 800px;
+  max-width: 720px;
   color: #FFFFFF;
+  margin-left: 5vw;
+  margin-right: auto;
+  margin-top: -10vh;
+  padding: var(--spacing-8);
+  text-align: left;
+  background: rgba(17, 17, 15, 0.55);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+}
+
+.hero-logo {
+  width: clamp(120px, 18vw, 180px);
+  height: clamp(120px, 18vw, 180px);
+  margin-bottom: var(--spacing-6);
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.65);
+  object-fit: cover;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35));
+}
+
+body.theme-dark .hero-logo {
+  border-color: rgba(255, 255, 255, 0.25);
 }
 
 .hero-title {
@@ -320,6 +412,16 @@ h3 {
   color: rgba(255, 255, 255, 0.9);
   margin-bottom: var(--spacing-8);
   animation: fadeInUp 600ms var(--easing-elegant) 100ms forwards;
+  opacity: 0;
+}
+
+.hero-description {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 18px;
+  line-height: 1.8;
+  max-width: 620px;
+  margin-bottom: var(--spacing-6);
+  animation: fadeInUp 600ms var(--easing-elegant) 150ms forwards;
   opacity: 0;
 }
 
@@ -399,7 +501,7 @@ h3 {
 
 .card-title {
   font-size: 32px;
-  color: var(--color-neutral-900);
+  color: var(--color-heading);
   margin-bottom: var(--spacing-4);
 }
 
@@ -779,6 +881,15 @@ h3 {
   .navbar-toggle {
     display: flex;
   }
+
+  .navbar-right {
+    gap: var(--spacing-4);
+  }
+
+  .theme-toggle {
+    padding: 8px 12px;
+    font-size: 11px;
+  }
   
   .navbar-toggle.active span:nth-child(1) {
     transform: rotate(45deg) translate(6px, 6px);
@@ -797,7 +908,44 @@ h3 {
     min-height: 500px;
     padding: var(--spacing-24) 0;
   }
+
+  .hero-content {
+    margin-left: 5vw;
+    margin-right: 5vw;
+    margin-top: 0;
+    padding: var(--spacing-6);
+    max-width: none;
+    background: rgba(17, 17, 15, 0.6);
+  }
   
+
+.feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--spacing-4);
+}
+
+.feature-list li {
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--color-neutral-700);
+  padding-left: var(--spacing-6);
+  position: relative;
+}
+
+.feature-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary-500);
+  box-shadow: 0 0 0 4px rgba(184, 134, 11, 0.12);
+}
   /* Timeline mobile */
   .timeline::before {
     left: 20px;
@@ -890,6 +1038,31 @@ h3 {
   transform: scale(1.05);
 }
 
+.book-caption {
+  margin-top: var(--spacing-4);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-neutral-700);
+}
+
+body.theme-dark .book-caption {
+  color: var(--color-neutral-200);
+}
+
+.media-frame {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  background-color: var(--color-neutral-50);
+}
+
+.media-frame video,
+.media-frame iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .service-card {
   background: var(--color-surface);
   padding: var(--spacing-16);
@@ -968,6 +1141,56 @@ h3 {
   height: 24px;
   color: var(--color-primary-500);
   flex-shrink: 0;
+}
+
+.contact-portrait-card {
+  position: relative;
+  margin-bottom: var(--spacing-6);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+  transition: background var(--duration-fast) var(--easing-default), box-shadow var(--duration-fast) var(--easing-default);
+}
+
+.contact-portrait-card:hover {
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.3), inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+}
+
+.contact-portrait {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  filter: sepia(20%) saturate(1.2) brightness(0.95);
+  transition: filter var(--duration-fast) var(--easing-default);
+}
+
+.contact-portrait-card:hover .contact-portrait,
+.contact-portrait:focus-visible {
+  filter: sepia(15%) saturate(1.15) brightness(1);
+}
+
+.contact-portrait-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.4));
+  backdrop-filter: blur(10px);
+  color: #FFFFFF;
+  padding: var(--spacing-6);
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.contact-portrait-caption p {
+  font-size: 16px;
+  margin: 0;
+  font-style: italic;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
 }
 
 .page-header {
